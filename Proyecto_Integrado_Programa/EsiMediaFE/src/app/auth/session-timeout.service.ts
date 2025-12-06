@@ -5,12 +5,21 @@ import { AuthService } from './auth.service';
 
 @Injectable({ providedIn: 'root' })
 export class SessionTimeoutService {
-  private readonly WARNING_MS = 14 * 60 * 1000;   
-  private readonly EXTRA_MS = 15 * 60 * 1000;    
+  //private readonly WARNING_MS = 14 * 60 * 1000;   
+  //private readonly EXTRA_MS = 15 * 60 * 1000;    
 
-  private readonly ABSOLUTE_TIMEOUT_MS = 8 * 60 * 60 * 1000;         
-  private readonly ABSOLUTE_WARNING_MS = 1 * 60 * 1000;              
-  private readonly ABSOLUTE_LOGOUT_DELAY_MS = 60 * 1000;             
+  //private readonly ABSOLUTE_TIMEOUT_MS = 8 * 60 * 60 * 1000;         
+  //private readonly ABSOLUTE_WARNING_MS = 1 * 60 * 1000;              
+  //private readonly ABSOLUTE_LOGOUT_DELAY_MS = 60 * 1000;  
+  // Inactividad (parcial)
+  private readonly WARNING_MS = 10 * 1000;          // 10 segundos sin movimiento → aviso
+  private readonly EXTRA_MS = 5 * 1000;            // 10 segundos extra → logout por inactividad
+
+// Timeout absoluto de sesión 
+  private readonly ABSOLUTE_TIMEOUT_MS = 32 * 1000;       // 20 segundos de sesión máxima (demo)
+  private readonly ABSOLUTE_WARNING_MS = 12 * 1000;       // Aviso a los 10 segundos
+  private readonly ABSOLUTE_LOGOUT_DELAY_MS = 20 * 1000;  // 10 segundos después del aviso → logout
+
 
   private warningTimeoutId: any = null;
   private logoutTimeoutId: any = null;
